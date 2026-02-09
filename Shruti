@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Days of Valentine ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 24px 28px 32px;
+  width: 320px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.card h1 {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.day {
+  background: rgba(255,255,255,0.25);
+  border-radius: 16px;
+  padding: 14px 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.day:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(255,255,255,0.35);
+}
+
+.day span {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.day strong {
+  font-size: 0.95rem;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #fff;
+  color: #333;
+  border-radius: 20px;
+  max-width: 320px;
+  width: 100%;
+  padding: 22px 20px 26px;
+  text-align: center;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  color: #ff4d6d;
+}
+
+.close {
+  margin-top: 18px;
+  background: #ff4d6d;
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>7 Days of Valentine ❤️</h1>
+    <div class="days">
+      <div class="day" onclick="openDay(0)"><strong>Rose Day</strong><span>🌹</span></div>
+      <div class="day" onclick="openDay(1)"><strong>Propose Day</strong><span>💍</span></div>
+      <div class="day" onclick="openDay(2)"><strong>Chocolate Day</strong><span>🍫</span></div>
+      <div class="day" onclick="openDay(3)"><strong>Teddy Day</strong><span>🧸</span></div>
+      <div class="day" onclick="openDay(4)"><strong>Promise Day</strong><span>🤞</span></div>
+      <div class="day" onclick="openDay(5)"><strong>Hug Day</strong><span>🤗</span></div>
+      <div class="day" onclick="openDay(6)"><strong>Kiss Day</strong><span>💋</span></div>
+    </div>
+  </div>  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button class="close" onclick="closeModal()">Close ❤️</button>
+    </div>
+  </div>  <script>
+    const messages = [
+      { title: 'Rose Day 🌹', text: 'A rose for you, because my day blooms when you smile.' },
+      { title: 'Propose Day 💍', text: 'I choose you. Today, tomorrow, and always.' },
+      { title: 'Chocolate Day 🍫', text: 'Life is sweeter with you in it.' },
+      { title: 'Teddy Day 🧸', text: 'For all the days you need a hug, even when I’m not there.' },
+      { title: 'Promise Day 🤞', text: 'I promise to stand by you, no matter what.' },
+      { title: 'Hug Day 🤗', text: 'This is a virtual hug, but my heart is right there.' },
+      { title: 'Kiss Day 💋', text: 'Saving this one for you ❤️' }
+    ];
+
+    function openDay(i) {
+      document.getElementById('modalTitle').innerText = messages[i].title;
+      document.getElementById('modalText').innerText = messages[i].text;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script></body>
+</html>
